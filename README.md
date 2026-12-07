@@ -125,6 +125,22 @@ python -m http.server 5173
 
 ---
 
+## Roadmap — coming soon 🚧
+
+Ye features abhi app me **nahi** hain, agle versions ke liye planned hain:
+
+| Feature | Status | Kya aayega |
+|---|---|---|
+| **MCP support** | 🔜 Coming soon | Kanvas ko [Model Context Protocol](https://modelcontextprotocol.io) se jodo — Claude, Codex ya kisi bhi MCP client se design banao, pages generate karo aur templates automate karo |
+| **Video editing** | 🔜 Coming soon | Timeline editor — clips, trim/split, audio track, captions aur transitions; export MP4 me |
+| **AI model** | 🔜 Coming soon | On-device AI — smart background removal (complex photos ke liye), text-to-design, auto-layout aur caption generation |
+
+> **Abhi kya hai:** current version 100% offline hai — koi AI model, API key ya network call nahi. Background remover classic flood-fill se chalta hai, aur video export `MediaRecorder` se WebM banata hai.
+
+Roadmap par feedback chahiye? Repo me issue kholo ya discussion start karo.
+
+---
+
 ## Keyboard shortcuts
 
 | Shortcut | Kaam |
