@@ -3,7 +3,8 @@
 Ek **offline design editor** — plain HTML/CSS/JS + [Fabric.js](https://fabricjs.com/) (local `vendor/` me).
 Koi build step nahi, koi account nahi, koi internet nahi. Bas kholo aur design banao.
 
-**Live demo:** https://speakcoreofficial-stack.github.io/Kanva/
+**Live demo:** https://kanva-studio.vercel.app/
+**Mirror:** https://speakcoreofficial-stack.github.io/Kanva/
 **Repo:** https://github.com/speakcoreofficial-stack/Kanva
 
 ## Download & use (no npm, no build)

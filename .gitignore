@@ -12,3 +12,6 @@ desktop.ini
 # keep vendor and docs
 !vendor/**
 !docs/**
+
+.vercel
+.env*
