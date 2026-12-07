@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#0a0a0a" />
+<meta name="description" content="Kanvas — an offline, Canva-style design studio built with HTML, CSS and Fabric.js." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Kanvas" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<title>Kanvas — Design Studio</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/home.css" />
+</head>
+<body class="view-home">
+
+<div class="home" id="homeView"></div>
+
+<div class="app" id="editorApp">
+
+  <header class="topbar">
+    <div class="tb-left">
+      <button class="icon-btn" id="btnHome" title="Back to home" aria-label="Back to home">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.8V21h14V9.8"/><path d="M9.5 21v-6h5v6"/></svg>
+      </button>
+      <div class="brand" id="brandHome" title="Back to home">
+        <span class="brand-mark">K</span>
+        <span class="brand-name">Kanvas</span>
+      </div>
+      <input id="docName" class="doc-name" value="Untitled design" spellcheck="false" aria-label="Design name" />
+    </div>
+
+    <div class="tb-center">
+      <button class="icon-btn" id="btnUndo" title="Undo (Ctrl+Z)">
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h9a6 6 0 1 1 0 12H8"/></svg>
+      </button>
+      <button class="icon-btn" id="btnRedo" title="Redo (Ctrl+Y)">
+        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9h-9a6 6 0 1 0 0 12h5"/></svg>
+      </button>
+      <span class="divider"></span>
+      <button class="tb-btn ghost" id="btnSize">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 3v18M3 8h18"/></svg>
+        <span id="sizeLabel">1080 × 1080</span>
+      </button>
+      <span class="divider"></span>
+      <div class="zoom">
+        <button class="icon-btn sm" id="zoomOut" title="Zoom out">−</button>
+        <button class="zoom-label" id="zoomLabel" title="Reset zoom">100%</button>
+        <button class="icon-btn sm" id="zoomIn" title="Zoom in">+</button>
+        <button class="tb-btn ghost sm" id="zoomFit" title="Fit to screen">Fit</button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <button class="tb-btn ghost hide-sm" id="btnSave" title="Save project (Ctrl+S)">Save</button>
+      <button class="tb-btn ghost hide-sm" id="btnLoad" title="Open project">Open</button>
+      <button class="tb-btn" id="btnPresent" title="Present fullscreen">
+        <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></svg>
+        <span class="hide-sm">Present</span>
+      </button>
+      <button class="tb-btn primary" id="btnDownload">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span>Download</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <nav class="rail" id="rail" aria-label="Tools"></nav>
+
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+        <h2 id="panelTitle">Templates</h2>
+        <button class="icon-btn only-mobile" id="panelClose" title="Close">×</button>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </aside>
+
+    <section class="workspace" id="workspace">
+      <div class="stage" id="stage">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="c"></canvas>
+          <div class="guide v" id="guideV"></div>
+          <div class="guide h" id="guideH"></div>
+        </div>
+      </div>
+      <div class="pagebar" id="pageBar">
+        <button class="page-nav" id="pagePrev" title="Previous page (Page Up)" aria-label="Previous page">‹</button>
+        <button class="page-count" id="pageNum" title="All pages">1 / 1</button>
+        <button class="page-nav" id="pageNext" title="Next page (Page Down)" aria-label="Next page">›</button>
+        <span class="pagebar-div"></span>
+        <button class="page-add" id="pageAddQuick" title="Add a blank page">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add page</span>
+        </button>
+        <button class="pagebar-name" id="pageNumLabel" title="Open the Pages panel">Page 1</button>
+      </div>
+      <div class="stage-hint" id="stageHint">Double-click text to edit · Drag to move · Ctrl+Z undo</div>
+    </section>
+
+    <aside class="props" id="props">
+      <div class="panel-head">
+        <h2>Design</h2>
+        <button class="icon-btn only-mobile" id="propsClose" title="Close">×</button>
+      </div>
+      <div class="props-body" id="propsBody"></div>
+    </aside>
+  </main>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile tools"></nav>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<input type="file" id="fileInput" accept="image/*" multiple hidden />
+<input type="file" id="jsonInput" accept=".json,application/json" hidden />
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="present" id="present">
+  <button class="present-nav prev" id="presentPrev" title="Previous page">‹</button>
+  <img id="presentImg" alt="Presentation preview" />
+  <canvas id="presentCanvas" aria-label="Animated presentation preview"></canvas>
+  <button class="present-nav next" id="presentNext" title="Next page">›</button>
+  <span class="present-page" id="presentPage">1 / 1</span>
+  <button class="present-close" id="presentClose" title="Exit">×</button>
+</div>
+
+<script src="vendor/fabric.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/props.js"></script>
+<script src="js/home.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/features.js"></script>
+</body>
+</html>

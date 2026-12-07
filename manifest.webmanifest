@@ -1,0 +1,19 @@
+{
+  "name": "Kanvas — Design Studio",
+  "short_name": "Kanvas",
+  "description": "Offline Canva-style design studio: templates, text, shapes, images and PNG export.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f2f5f6",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local test / build leftovers
+.tmp/
+.tmp-test/
+*.log
+*.zip
+
+# keep vendor and docs
+!vendor/**
+!docs/**
