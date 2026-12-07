@@ -120,6 +120,18 @@ python -m http.server 5173
 - **Autosave** — browser band karne par bhi saare pages wapas milte hain
 - **Demo links** — `?demo=sale`, `?demo=quote`, `?demo=pitch`, `?demo=menu`, `?demo=festival`, `?demo=card`, `?demo=thumb`, `?demo=reel-tips`, `?demo=story-sale`, `?demo=yt-banner`, `?demo=yt-shorts`, `?demo=resume`, `?demo=podcast`, `?demo=wedding` … (any template id works)
 
+### AI (optional — apni API key)
+- **Bring your own key** — Google Gemini, Groq, OpenRouter, Ollama (local) ya koi bhi OpenAI-compatible endpoint
+- Key sirf is browser ke `localStorage` me rehti hai; repo me kabhi nahi jati, aur autosave/export me bhi nahi aati. **Clear key** button se hata sakte ho
+- **Caption** — design ke liye short social caption
+- **Design ideas** — 3 quick layout ideas
+- **Palette** — 5 colour palette; swatch par click karke page background banao
+- **Rewrite text** — selected text ko clearer/engaging banao
+- Test button se connection check; galat key / rate limit / network errors saaf message me
+- AI **optional** hai — key na ho to app poora offline chalta hai, koi network call nahi
+
+![AI panel — provider, key, model and actions](docs/ai.png)
+
 ### Mobile
 - Responsive layout: bottom navigation, bottom-sheet panels, touch drag/resize
 - `manifest.webmanifest` + apple meta tags — "Add to Home Screen" karke app ki tarah chalta hai
@@ -134,9 +146,9 @@ Ye features abhi app me **nahi** hain, agle versions ke liye planned hain:
 |---|---|---|
 | **MCP support** | 🔜 Coming soon | Kanvas ko [Model Context Protocol](https://modelcontextprotocol.io) se jodo — Claude, Codex ya kisi bhi MCP client se design banao, pages generate karo aur templates automate karo |
 | **Video editing** | 🔜 Coming soon | Timeline editor — clips, trim/split, audio track, captions aur transitions; export MP4 me |
-| **AI model** | 🔜 Coming soon | On-device AI — smart background removal (complex photos ke liye), text-to-design, auto-layout aur caption generation |
+| **AI model** | 🟡 Early access | BYO-key AI (caption, ideas, palette, rewrite) live hai; on-device model — smart background removal (complex photos), text-to-design aur auto-layout abhi baaki |
 
-> **Abhi kya hai:** current version 100% offline hai — koi AI model, API key ya network call nahi. Background remover classic flood-fill se chalta hai, aur video export `MediaRecorder` se WebM banata hai.
+> **Abhi kya hai:** core app 100% offline hai — bina key, bina network. AI **optional** hai: apni key daalo to caption/ideas/palette/rewrite chalte hain, warna kuch bhi network par nahi jata. Background remover classic flood-fill se chalta hai, aur video export `MediaRecorder` se WebM banata hai.
 
 Roadmap par feedback chahiye? Repo me issue kholo ya discussion start karo.
 
@@ -176,6 +188,7 @@ canva rea/
 │  ├─ props.js             right "Design" panel + background remover controls
 │  ├─ home.js              home view, search/filter, view switching
 │  ├─ features.js          animations, history, PDF/PPTX/video export, background remover
+│  ├─ ai.js                optional AI (BYO key): Gemini/Groq/OpenRouter/Ollama, caption/ideas/palette
 │  └─ ui.js                toolbar, dialogs, keyboard, init
 ├─ vendor/fabric.min.js    Fabric.js 5.3 (offline)
 ├─ icon.svg                app icon
@@ -189,6 +202,7 @@ canva rea/
    ├─ pages.png            multi-page editing screenshot
    ├─ animations.png       animation panel screenshot
    ├─ history.png          version history screenshot
+   ├─ ai.png               AI panel screenshot
    └─ export.png           export dialog screenshot
 ```
 
@@ -231,6 +245,8 @@ Iske baad jo cheezein native me add karni hongi:
 - Templates system fonts use karte hain (Impact, Georgia, Arial) taaki offline bhi wahi render ho; kisi doosre device par font thoda alag dikh sakta hai.
 - Templates photo-free hain (type + shapes + gradients) taaki app offline rahe; photos chahiye to apni image upload karke shape ke upar rakh sakte hain.
 - Naya template add karna easy hai: `js/templates.js` me ek object push karo — `{ id, name, cat, w, h, bg, make }` — thumbnail aur category filter automatically ban jayenge.
+- AI key `localStorage` me plain text hoti hai (client-side app me isse zyada possible nahi). Shared/public computer par key save mat karo; **Clear key** se hata do. AI features internet chahte hain — bina key app offline hi rehta hai.
+- AI provider browser se direct call hota hai, isliye CORS support zaroori hai: Gemini, Groq, OpenRouter aur Ollama chalte hain; OpenAI API ko proxy chahiye. Free tier limits provider ke hisaab se hain.
 
 ---
 

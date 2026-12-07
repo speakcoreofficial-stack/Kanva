@@ -1012,7 +1012,7 @@ function fxPreviewObjects(list) {
 /* -------------------------------------------------------------- mobile more */
 function fxOpenToolsSheet() {
   const tools = [
-    ['pages', 'Pages'], ['uploads', 'Uploads'], ['bg', 'Background'],
+    ['pages', 'Pages'], ['uploads', 'Uploads'], ['bg', 'Background'], ['ai', 'AI'],
     ['anim', 'Animate'], ['history', 'History'], ['layers', 'Layers']
   ];
   const card = openModal(`

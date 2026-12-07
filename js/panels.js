@@ -94,6 +94,7 @@ function renderPanel(tab) {
   else if (tab === 'anim') renderAnimPanel(body);
   else if (tab === 'history') renderHistoryPanel(body);
   else if (tab === 'layers') renderLayersPanel(body);
+  else if (tab === 'ai' && typeof renderAiPanel === 'function') renderAiPanel(body);
 }
 
 /* --------------------------------------------------------------- templates */
