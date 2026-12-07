@@ -11,6 +11,13 @@ Koi build step nahi, koi account nahi, koi internet nahi. Bas kholo aur design b
 
 Koi `npm install`, build step, server ya internet zaroori nahi. Fabric.js already `vendor/fabric.min.js` me hai. Local server chahiye to `serve.bat` chalao (PWA/mobile testing ke liye).
 
+### Phone par use karna
+
+- **Android:** ZIP extract karo → `index.html` par tap karke Chrome me kholo. Ya GitHub Pages ka live link use karo.
+- **iPhone / iPad:** Files app me ZIP extract karo → `index.html` Safari me kholo. Ya Pages link use karo.
+- Browser menu se **Add to Home Screen** karo — `manifest.webmanifest` ki wajah se app ki tarah khulta hai.
+- Sab kuch device par chalta hai; designs browser ke `localStorage` me save hote hain.
+
 ![Kanvas home screen — search, categories and colorful template cards](docs/home.png)
 
 ![Kanvas editor](docs/preview.png)
